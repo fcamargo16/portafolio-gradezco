@@ -84,7 +84,7 @@ const PortafolioAprendizaje = () => {
                   style={{ width: '64px', height: '64px', objectFit: 'contain' }}
                 />
                 <div className="header-text">
-                  <h1>Portafolio de Aprendizaje 2026</h1>
+                  <h1>Portafolio de Aprendizaje 2027</h1>
                   <p>Gestión integral de capacitación corporativa</p>
                 </div>
               </div>
