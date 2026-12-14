@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BookOpen, User, Award, TrendingUp, CheckCircle, Clock, Heart } from 'lucide-react';
-import { cursos, cursosCronograma2027, TOTAL_EMPLEADOS } from '../data/data';
+import { cursos, TOTAL_EMPLEADOS } from '../data/data';
 
 const datosMes = {
   marzo: {
@@ -604,10 +604,10 @@ const DashboardView = () => {
         <h3 className="section-title">Progreso por Unidad de Negocio</h3>
         <div className="progress-list">
           {[
-            { un: 'Alimentos',        porcentaje: 97 },
-            { un: 'Aceites',          porcentaje: 88 },
-            { un: 'Nutrición animal', porcentaje: 86 },
-            { un: 'Aseo',             porcentaje: 96 },
+            { un: 'Alimentos',        porcentaje: 87 },
+            { un: 'Aceites',          porcentaje: 78 },
+            { un: 'Nutrición animal', porcentaje: 76 },
+            { un: 'Aseo',             porcentaje: 89 },
           ].map(({ un, porcentaje }) => (
             <div key={un} className="progress-item">
               <div className="progress-header">
