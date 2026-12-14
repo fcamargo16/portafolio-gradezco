@@ -57,7 +57,7 @@ const CursosView = ({
       <div className="courses-list">
         {cursosFiltrados.map((curso) => {
           const total = curso.completados + curso.enProgreso + curso.pendientes;
-          const porcentajeCompletado = Math.round((curso.completados / total) * 100);
+          const porcentajeCompletado = total > 0 ? Math.round((curso.completados / total) * 100) : 0;
 
           return (
             <div key={`${curso.id}-${curso.un}`} className="course-card">

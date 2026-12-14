@@ -1,6 +1,6 @@
 import React from 'react';
 import { Search, Heart, CheckCircle, Clock } from 'lucide-react';
-import { cursosCronograma, unidades, meses } from '../data/data';
+import { cursosCronograma, cursosCronograma2027, unidades, meses } from '../data/data';
 
 const EstadoBadge = ({ estado }) => {
   const enCurso = estado === 'En curso';
@@ -35,8 +35,11 @@ const CronogramaView = ({
   setFiltroMes,
 }) => {
   const [filtroNivel, setFiltroNivel] = React.useState('Todos');
+  const [añoActivo, setAñoActivo] = React.useState('2026');
 
-  const cursosFiltrados = cursosCronograma.filter((curso) => {
+  const cursosBase = añoActivo === '2026' ? cursosCronograma : cursosCronograma2027;
+
+  const cursosFiltrados = cursosBase.filter((curso) => {
     const cumpleBusqueda = curso.nombre.toLowerCase().includes(busquedaCronograma.toLowerCase());
     const cumpleUN = filtroUNCronograma === 'Todas' || curso.un === filtroUNCronograma;
     const cumpleModalidad = filtroModalidadCronograma === 'Todas' || curso.modalidad === filtroModalidadCronograma;
@@ -59,11 +62,34 @@ const CronogramaView = ({
       <div className="cronograma-header-card">
         <div className="section-header">
           <Heart size={32} color="#ff0000" fill="#ff0000" />
-          <h2 className="section-title-large">Cronograma de Capacitación 2026</h2>
+          <h2 className="section-title-large">Cronograma de Capacitación {añoActivo}</h2>
         </div>
         <p className="cronograma-subtitle">
           Calendario completo de cursos y capacitaciones programadas para el año
         </p>
+
+        {/* Selector de año */}
+        <div style={{ display: 'flex', gap: '8px', marginTop: '12px' }}>
+          {['2026', '2027'].map((año) => (
+            <button
+              key={año}
+              onClick={() => setAñoActivo(año)}
+              style={{
+                backgroundColor: añoActivo === año ? '#121e4b' : 'white',
+                color: añoActivo === año ? 'white' : '#121e4b',
+                border: '2px solid',
+                borderColor: añoActivo === año ? '#121e4b' : '#d0d3d8',
+                padding: '6px 20px',
+                borderRadius: '8px',
+                fontWeight: '700',
+                fontSize: '14px',
+                cursor: 'pointer',
+              }}
+            >
+              {año}
+            </button>
+          ))}
+        </div>
         <div style={{ display: 'flex', gap: '16px', marginTop: '16px', flexWrap: 'wrap' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', color: '#121e4b' }}>
             <CheckCircle size={15} color="#28a745" />
@@ -138,7 +164,7 @@ const CronogramaView = ({
               {/* Encabezado del mes */}
               <div className="mes-header">
                 <div className="mes-badge">
-                  {mes.charAt(0).toUpperCase() + mes.slice(1)} 2026
+                  {mes.charAt(0).toUpperCase() + mes.slice(1)} {añoActivo}
                 </div>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
                   {completadosMes > 0 && (

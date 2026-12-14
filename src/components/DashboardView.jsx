@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BookOpen, User, Award, TrendingUp, CheckCircle, Clock, Heart } from 'lucide-react';
-import { cursos, TOTAL_EMPLEADOS } from '../data/data';
+import { cursos, cursosCronograma2027, TOTAL_EMPLEADOS } from '../data/data';
 
 const datosMes = {
   marzo: {
@@ -275,13 +275,66 @@ const datosMes = {
       tiempo: '2 horas',
     },
   },
+  noviembre: {
+    cumplimiento: {
+      general: 90,
+      meta: 80,
+      detalle: [
+        { nombre: 'Alimentos',        porcentaje: '92%' },
+        { nombre: 'Aceites',          porcentaje: '89%' },
+        { nombre: 'Nutrición Animal', porcentaje: '90%' },
+        { nombre: 'Aseo',             porcentaje: '88%' },
+      ],
+    },
+    eficacia: {
+      general: 97,
+      meta: 90,
+      evaluacionesRealizadas: 68,
+      aprobadas: 66,
+      promedio: '97%',
+    },
+    satisfaccion: {
+      puntaje: 4.9,
+      meta: 4.0,
+      encuestas: 72,
+      muySatisfechos: '68',
+      satisfechos: '3',
+    },
+    induccion: {
+      general: 100,
+      meta: 70,
+      empleados: '28',
+      totalEmpleados: '28',
+      promedio: '97%',
+      tiempo: '2 horas',
+    },
+  },
 };
 
-const mesesDisponibles = ['marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre'];
+const datosMes2027 = {
+  enero:      { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  febrero:    { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  marzo:      { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  abril:      { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  mayo:       { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  junio:      { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  julio:      { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  agosto:     { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  septiembre: { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  octubre:    { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  noviembre:  { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+  diciembre:  { cumplimiento: { general: 0, meta: 80, detalle: [{ nombre: 'Alimentos', porcentaje: '0%' }, { nombre: 'Aceites', porcentaje: '0%' }, { nombre: 'Nutrición Animal', porcentaje: '0%' }, { nombre: 'Aseo', porcentaje: '0%' }] }, eficacia: { general: 0, meta: 90, evaluacionesRealizadas: 0, aprobadas: 0, promedio: '0%' }, satisfaccion: { puntaje: 0, meta: 4.0, encuestas: 0, muySatisfechos: '0', satisfechos: '0' }, induccion: { general: 0, meta: 70, empleados: '0', totalEmpleados: '0', promedio: '0%', tiempo: '0 horas' } },
+};
+
+const mesesDisponibles2026 = ['marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre'];
+const mesesDisponibles2027 = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 const DashboardView = () => {
-  const [mesActivo, setMesActivo] = useState('octubre');
-  const datos = datosMes[mesActivo];
+  const [añoActivo, setAñoActivo]   = useState('2026');
+  const [mesActivo, setMesActivo]   = useState('noviembre');
+
+  const mesesDisponibles = añoActivo === '2026' ? mesesDisponibles2026 : mesesDisponibles2027;
+  const datos = añoActivo === '2026' ? datosMes[mesActivo] : datosMes2027[mesActivo];
 
   const tasaCompletacion = datos?.cumplimiento?.general ?? 0;
 
@@ -325,34 +378,60 @@ const DashboardView = () => {
         <div className="divider-line"></div>
       </div>
 
-      {/* Indicadores con selector de mes */}
+      {/* Indicadores con selector de año y mes */}
       <div className="indicadores-section">
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '24px', flexWrap: 'wrap', gap: '12px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '12px' }}>
           <h3 className="section-title" style={{ marginBottom: 0 }}>Indicadores de Capacitación</h3>
+          {/* Selector de año */}
           <div style={{ display: 'flex', gap: '8px' }}>
-            {mesesDisponibles.map((mes) => (
+            {['2026', '2027'].map((año) => (
               <button
-                key={mes}
-                onClick={() => setMesActivo(mes)}
+                key={año}
+                onClick={() => {
+                  setAñoActivo(año);
+                  setMesActivo(año === '2026' ? 'noviembre' : 'enero');
+                }}
                 style={{
-                  padding: '8px 20px',
+                  padding: '8px 24px',
                   borderRadius: '8px',
-                  border: 'none',
+                  border: '2px solid',
+                  borderColor: añoActivo === año ? '#121e4b' : '#d0d3d8',
                   cursor: 'pointer',
-                  fontWeight: '600',
-                  fontSize: '14px',
-                  backgroundColor: mesActivo === mes ? '#ff0000' : '#f1f3f5',
-                  color: mesActivo === mes ? 'white' : '#121e4b',
+                  fontWeight: '700',
+                  fontSize: '15px',
+                  backgroundColor: añoActivo === año ? '#121e4b' : 'white',
+                  color: añoActivo === año ? 'white' : '#121e4b',
                   transition: 'all 0.2s',
-                  textTransform: 'capitalize',
                 }}
               >
-                {mes.charAt(0).toUpperCase() + mes.slice(1)}
+                {año}
               </button>
             ))}
           </div>
         </div>
-
+        {/* Selector de mes */}
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '24px' }}>
+          {mesesDisponibles.map((mes) => (
+            <button
+              key={mes}
+              onClick={() => setMesActivo(mes)}
+              style={{
+                padding: '8px 20px',
+                borderRadius: '8px',
+                border: 'none',
+                cursor: 'pointer',
+                fontWeight: '600',
+                fontSize: '14px',
+                backgroundColor: mesActivo === mes ? '#ff0000' : '#f1f3f5',
+                color: mesActivo === mes ? 'white' : '#121e4b',
+                transition: 'all 0.2s',
+                textTransform: 'capitalize',
+              }}
+            >
+              {mes.charAt(0).toUpperCase() + mes.slice(1)}
+            </button>
+          ))}
+        </div>
         <div className="indicadores-grid">
 
           {/* Cumplimiento */}
@@ -525,10 +604,10 @@ const DashboardView = () => {
         <h3 className="section-title">Progreso por Unidad de Negocio</h3>
         <div className="progress-list">
           {[
-            { un: 'Alimentos',        porcentaje: 87 },
-            { un: 'Aceites',          porcentaje: 78 },
-            { un: 'Nutrición animal', porcentaje: 76 },
-            { un: 'Aseo',             porcentaje: 89 },
+            { un: 'Alimentos',        porcentaje: 97 },
+            { un: 'Aceites',          porcentaje: 88 },
+            { un: 'Nutrición animal', porcentaje: 86 },
+            { un: 'Aseo',             porcentaje: 96 },
           ].map(({ un, porcentaje }) => (
             <div key={un} className="progress-item">
               <div className="progress-header">
